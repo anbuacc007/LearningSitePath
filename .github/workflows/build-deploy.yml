@@ -1,0 +1,71 @@
+name: Build & Deploy Static Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package-lock.json'
+
+      # Install dependencies
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      # Run linting
+      - name: Lint code
+        working-directory: ./frontend
+        run: npm run lint
+        continue-on-error: true
+
+      # Run tests (if available)
+      - name: Run tests
+        working-directory: ./frontend
+        run: npm test -- --run
+        continue-on-error: true
+
+      # Run security audit
+      - name: Security audit
+        working-directory: ./frontend
+        run: npm audit --audit-level=moderate
+        continue-on-error: true
+
+      # Build static site
+      - name: Build site
+        working-directory: ./frontend
+        run: npm run build
+
+      # Upload build artifact
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-dist
+          path: ./frontend/dist
+
+      # Deploy to Netlify or Vercel (uncomment to enable)
+      # - name: Deploy to Netlify
+      #   if: github.ref == 'refs/heads/main'
+      #   uses: nwtgck/actions-netlify@v2.0
+      #   with:
+      #     publish-dir: './frontend/dist'
+      #     production-branch: main
+      #   env:
+      #     NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      #     NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

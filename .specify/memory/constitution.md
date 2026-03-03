@@ -1,50 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Static Web App Constitution
+
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Static-First
+All content must be served as static files (HTML, CSS, JS, images, assets). No server-side code at runtime. Use static site generators or hand-authored files.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Automated CI/CD
+Every change must be deployed via automated CI/CD pipelines. Manual deployments are not allowed. All builds must be reproducible and versioned.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Accessibility (NON-NEGOTIABLE)
+All pages must meet WCAG 2.1 AA accessibility standards. Automated and manual accessibility testing is required before release.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Performance
+Pages must load in under 2 seconds on a 3G connection. Use asset minification, image optimization, and lazy loading. Lighthouse score ≥ 90 for Performance.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Security
+No secrets or credentials in the codebase. Use HTTPS everywhere. Set proper Content Security Policy (CSP) headers. All dependencies must be regularly audited for vulnerabilities.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Simplicity & Maintainability
+Favor simple, readable code and minimal dependencies. Documentation is required for all custom scripts and build steps.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Technology Stack & Deployment
+- Use a static site generator (e.g., Next.js static export, Hugo, Jekyll, or plain HTML/CSS/JS)
+- Source code must be version controlled (Git)
+- Automated deployment to a static host (e.g., GitHub Pages, Netlify, Vercel, Azure Static Web Apps)
+- All environment-specific configuration must be handled via build-time variables or static config files
 
-[SECTION_3_CONTENT]
+
+## Development Workflow
+- All changes must be made via pull requests with code review
+- Automated tests (unit, accessibility, performance) must pass before merge
+- Main branch is always deployable
+- Issues and feature requests tracked in project management tool (e.g., GitHub Issues)
 <!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All PRs and reviews must verify compliance with this constitution. Complexity or exceptions must be justified in pull request descriptions. Refer to development guidance files (if created) for runtime implementation details.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+When amending this constitution:
+1. Document the change and rationale
+2. Obtain team approval
+3. Create a migration plan if existing projects are affected
+4. Update version and amendment date below
+
+**Version**: 1.0.0 | **Ratified**: February 18, 2026 | **Last Amended**: February 18, 2026

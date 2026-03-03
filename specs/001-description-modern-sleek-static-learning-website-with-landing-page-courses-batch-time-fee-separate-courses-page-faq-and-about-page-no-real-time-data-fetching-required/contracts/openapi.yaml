@@ -1,0 +1,126 @@
+openapi: 3.0.0
+info:
+  title: Static Learning Website API (Mock)
+  version: 1.0.0
+  description: |
+    API contract for static site (for documentation/testing only; not implemented at runtime).
+
+paths:
+  /courses:
+    get:
+      summary: List all courses
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+  /courses/{id}:
+    get:
+      summary: Get course details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+  /faq:
+    get:
+      summary: List FAQ items
+      responses:
+        '200':
+          description: List of FAQ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FAQ'
+  /about:
+    get:
+      summary: Get about info
+      responses:
+        '200':
+          description: About info
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/About'
+
+components:
+  schemas:
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        schedule:
+          type: string
+        fee:
+          type: string
+        batches:
+          type: array
+          items:
+            $ref: '#/components/schemas/Batch'
+        instructorId:
+          type: string
+    Batch:
+      type: object
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        name:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+    Instructor:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        bio:
+          type: string
+        photoUrl:
+          type: string
+    FAQ:
+      type: object
+      properties:
+        id:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+    About:
+      type: object
+      properties:
+        organization:
+          type: string
+        description:
+          type: string
+        instructors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Instructor'

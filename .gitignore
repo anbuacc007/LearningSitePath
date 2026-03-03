@@ -1,0 +1,45 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.*-error.log
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Dependencies
+.pnp
+.pnp.js
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+.cache/
+*.log
+.turbo/
+.pnpm-debug.log*
+.yarn/install-state.gz
+
+# Temporary files
+*.tmp
+*.bak

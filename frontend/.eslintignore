@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+coverage/
+.next/
+out/
+*.min.js
+*.min.css
+.DS_Store
+Thumbs.db
